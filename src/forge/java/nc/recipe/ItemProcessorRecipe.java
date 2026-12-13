@@ -109,6 +109,10 @@ public record ItemProcessorRecipe(ResourceLocation id, ProcessorProfile machine,
                 && (!(container instanceof ProcessorInputs fluids) || matchFluids(fluids, 0, 0, null, -1, FluidStack.EMPTY));
     }
 
+    public boolean acceptsEmptyItemInputs() {
+        return inputs.stream().noneMatch(ItemInput::requiresItem);
+    }
+
     public boolean acceptsItem(ItemStack stack) {
         return inputs.stream().anyMatch(input -> input.accepts(stack));
     }
@@ -244,6 +248,11 @@ public record ItemProcessorRecipe(ResourceLocation id, ProcessorProfile machine,
         @Override
         public boolean isEmpty() {
             return count == 0;
+        }
+
+        @Override
+        public boolean requiresItem() {
+            return count > 0;
         }
 
         @Override

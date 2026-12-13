@@ -65,7 +65,8 @@ public final class ItemProcessorBlockEntity extends UpgradableProcessorBlockEnti
         super(machine.entityType(), pos, state, machine.rate(), 512_000, machine.generator(),
                 machine.scripted() && machine.defaultRedstoneControl());
         this.machine = machine;
-        recipes = RecipeManager.createCheck(machine.recipes());
+        recipes = machine == Machine.SEPARATOR ? RecipeManager.createCheck(machine.recipes())
+                : new ProcessorRecipeLookup.ItemCheck(machine.recipes());
         smeltingRecipes = machine == Machine.ELECTRIC_FURNACE ? RecipeManager.createCheck(RecipeType.SMELTING) : null;
         input = new ProcessorInputs(machine.inputs(), machine.fluidInputs());
         fluid = machine.tanks().isEmpty() ? null : new ProcessorFluidTanks(this, this::acceptsFluid, this::canFill,
