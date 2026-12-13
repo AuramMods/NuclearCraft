@@ -16,6 +16,11 @@ import java.util.function.Function;
 public sealed interface ItemInput permits Input, ItemInput.Alternatives {
     boolean isEmpty();
 
+    /** True only if this input can never match an empty stack. */
+    default boolean requiresItem() {
+        return false;
+    }
+
     boolean accepts(ItemStack stack);
 
     /**
@@ -123,6 +128,11 @@ public sealed interface ItemInput permits Input, ItemInput.Alternatives {
         @Override
         public boolean isEmpty() {
             return choices.stream().allMatch(Input::isEmpty);
+        }
+
+        @Override
+        public boolean requiresItem() {
+            return choices.stream().allMatch(Input::requiresItem);
         }
 
         @Override
